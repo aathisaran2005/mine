@@ -6,7 +6,12 @@ const FADE_DURATION_MS = 2000
 export function useBgAudio(config: AudioConfig) {
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const rafRef = useRef<number | null>(null)
+  const isMutedRef = useRef(false)
+  const hasUnlockedRef = useRef(false)
+  const needsGestureRetryRef = useRef(false)
   const [isMuted, setIsMuted] = useState(false)
+
+  const targetVolume = Math.min(Math.max(config.volume, 0), 1)
 
   const cancelFade = useCallback(() => {
     if (rafRef.current !== null) {
@@ -15,14 +20,14 @@ export function useBgAudio(config: AudioConfig) {
     }
   }, [])
 
-  const startFade = useCallback((targetVolume: number) => {
+  const startFade = useCallback((toVolume: number) => {
     cancelFade()
     const startTime = performance.now()
+    const startVol = audioRef.current ? audioRef.current.volume : 0
     const step = (now: number) => {
-      const elapsed = now - startTime
-      const t = Math.min(elapsed / FADE_DURATION_MS, 1)
+      const t = Math.min((now - startTime) / FADE_DURATION_MS, 1)
       if (audioRef.current) {
-        audioRef.current.volume = targetVolume * t
+        audioRef.current.volume = startVol + (toVolume - startVol) * t
       }
       if (t < 1) {
         rafRef.current = requestAnimationFrame(step)
@@ -40,6 +45,7 @@ export function useBgAudio(config: AudioConfig) {
     audio.preload = 'auto'
     audio.volume = 0
     audio.muted = muted
+    audio.setAttribute('playsinline', '')
     audio.onerror = (err) => {
       console.error(`[useBgAudio] Audio error for ${config.src}`, err)
       cancelFade()
@@ -48,88 +54,99 @@ export function useBgAudio(config: AudioConfig) {
     return audio
   }, [cancelFade, config.loop, config.src])
 
-  const primeAudio = useCallback(() => {
-    if (audioRef.current && !audioRef.current.paused) return
+  const attemptPlay = useCallback((audio: HTMLAudioElement, fadeIn: boolean) => {
     try {
-      const audio = getOrCreateAudio(true)
       const p = audio.play()
-      if (p && typeof p.catch === 'function') {
-        p.catch((err) => {
-          console.error('[useBgAudio] primeAudio play() rejected:', err)
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          needsGestureRetryRef.current = false
+          if (fadeIn && !audio.muted) startFade(targetVolume)
+        }).catch(() => {
+          needsGestureRetryRef.current = true
           cancelFade()
         })
+      } else if (fadeIn && !audio.muted) {
+        needsGestureRetryRef.current = false
+        startFade(targetVolume)
       }
-    } catch (err) {
-      console.error('[useBgAudio] primeAudio failed:', err)
+    } catch {
+      needsGestureRetryRef.current = true
       cancelFade()
     }
-  }, [cancelFade, getOrCreateAudio])
+  }, [cancelFade, startFade, targetVolume])
+
+  const primeAudio = useCallback(() => {
+    const audio = getOrCreateAudio(true)
+    if (!audio.paused) return
+    audio.muted = true
+    audio.volume = 0
+    attemptPlay(audio, false)
+  }, [attemptPlay, getOrCreateAudio])
 
   const cancelAudio = useCallback(() => {
+    hasUnlockedRef.current = false
+    needsGestureRetryRef.current = false
     cancelFade()
     if (audioRef.current) {
       audioRef.current.pause()
       audioRef.current.currentTime = 0
-      audioRef.current.muted = isMuted
+      audioRef.current.muted = isMutedRef.current
     }
-  }, [cancelFade, isMuted])
+  }, [cancelFade])
 
   const startAudio = useCallback(() => {
-    try {
-      const audio = getOrCreateAudio(isMuted)
-      audio.muted = isMuted
-      const targetVolume = Math.min(Math.max(config.volume, 0), 1)
-
-      if (audio.paused || audio.volume === 0) {
-        audio.volume = 0
-      }
-      const playPromise = audio.play()
-      if (playPromise && typeof playPromise.then === 'function') {
-        playPromise
-          .then(() => {
-            if (!audio.muted) startFade(targetVolume)
-          })
-          .catch((err) => {
-            console.error('[useBgAudio] play() rejected:', err)
-            cancelFade()
-          })
-      } else if (!audio.muted) {
-        startFade(targetVolume)
-      }
-    } catch (err) {
-      console.error('[useBgAudio] startAudio failed:', err)
-      cancelFade()
+    hasUnlockedRef.current = true
+    const audio = getOrCreateAudio(isMutedRef.current)
+    audio.muted = isMutedRef.current
+    if (isMutedRef.current) return
+    if (!audio.paused) {
+      startFade(targetVolume)
+      return
     }
-  }, [cancelFade, config.volume, getOrCreateAudio, isMuted, startFade])
+    audio.volume = 0
+    attemptPlay(audio, true)
+  }, [attemptPlay, getOrCreateAudio, startFade, targetVolume])
 
   const toggleMute = useCallback(() => {
-    setIsMuted((prev) => {
-      const next = !prev
-      const audio = audioRef.current
-      if (audio) {
-        audio.muted = next
-        if (!next && audio.paused) {
-          const targetVolume = Math.min(Math.max(config.volume, 0), 1)
-          const p = audio.play()
-          if (p && typeof p.then === 'function') {
-            p.then(() => startFade(targetVolume)).catch((err) => {
-              console.error('[useBgAudio] Resume play() rejected:', err)
-            })
-          }
-        }
-      }
-      return next
-    })
-  }, [config.volume, startFade])
+    const next = !isMutedRef.current
+    isMutedRef.current = next
+    setIsMuted(next)
+    const audio = audioRef.current
+    if (!audio) return
+    audio.muted = next
+    if (next) {
+      cancelFade()
+      return
+    }
+    if (audio.paused) {
+      attemptPlay(audio, true)
+    } else if (audio.volume < targetVolume) {
+      startFade(targetVolume)
+    }
+  }, [attemptPlay, cancelFade, startFade, targetVolume])
 
   useEffect(() => {
+    const onGesture = () => {
+      if (!hasUnlockedRef.current || !needsGestureRetryRef.current || isMutedRef.current) return
+      const audio = audioRef.current
+      if (!audio || !audio.paused) return
+      audio.muted = false
+      attemptPlay(audio, true)
+    }
+    window.addEventListener('touchend', onGesture, { passive: true })
+    window.addEventListener('pointerdown', onGesture, { passive: true })
     return () => {
-      cancelFade()
-      if (audioRef.current) {
-        audioRef.current.pause()
-        audioRef.current.src = ''
-        audioRef.current = null
-      }
+      window.removeEventListener('touchend', onGesture)
+      window.removeEventListener('pointerdown', onGesture)
+    }
+  }, [attemptPlay])
+
+  useEffect(() => () => {
+    cancelFade()
+    if (audioRef.current) {
+      audioRef.current.pause()
+      audioRef.current.src = ''
+      audioRef.current = null
     }
   }, [cancelFade])
 
