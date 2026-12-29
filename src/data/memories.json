@@ -1,0 +1,305 @@
+{
+  "meta": {
+    "year": "2027",
+    "heroTitle": "Our 2026 in Moments",
+    "heroSubtitle": "A quiet look back before stepping into the year ahead.",
+    "partnerName": "Priyadharshini",
+    "heroNote": "My favourite sight of 2026",
+    "passcodeHint": "Hint: your entry time",
+    "passcodeHash": "68699e26f32214b173f5fecbf6a5160758975ec179c4429ed7947ef9b0f67426"
+  },
+  "intro": {
+    "strikeHint": "Strike the match",
+    "lightHint": "Light the 3 candles",
+    "candleLabels": [
+      "2026",
+      "Memories",
+      "Us"
+    ]
+  },
+  "gates": {
+    "starsHint": "Connect the 3 stars to unlock our memories",
+    "starsQuickHint": "Tap the star to step back in",
+    "lanternHint": "Swipe up on the lantern to release 2027",
+    "lanternQuickHint": "Tap or flick to launch"
+  },
+  "audio": {
+    "src": "/audio/bg.mp3",
+    "volume": 0.35,
+    "loop": true
+  },
+  "memories": [
+    {
+      "id": "m-01",
+      "image": "/memories/01.webp",
+      "title": "My Love",
+      "date": "",
+      "location": "",
+      "note": "You turned ordinary days into my favourite memories."
+    },
+    {
+      "id": "m-02",
+      "image": "/memories/02.webp",
+      "title": "My World",
+      "date": "",
+      "location": "",
+      "note": "Somehow, every good part of my life leads back to you."
+    },
+    {
+      "id": "m-03",
+      "image": "/memories/03.webp",
+      "title": "My Peace",
+      "date": "",
+      "location": "",
+      "note": "No matter how loud the day gets, you feel like quiet home."
+    },
+    {
+      "id": "m-04",
+      "image": "/memories/04.webp",
+      "title": "My Home",
+      "date": "",
+      "location": "",
+      "note": "Home stopped being a place the day I found you."
+    },
+    {
+      "id": "m-05",
+      "image": "/memories/05.webp",
+      "title": "My Heart",
+      "date": "",
+      "location": "",
+      "note": "Every beat of my heart still whispers your name."
+    },
+    {
+      "id": "m-06",
+      "image": "/memories/06.webp",
+      "title": "My Sunshine",
+      "date": "",
+      "location": "",
+      "note": "One smile from you fixes everything words cannot."
+    },
+    {
+      "id": "m-07",
+      "image": "/memories/07.webp",
+      "title": "My Always",
+      "date": "",
+      "location": "",
+      "note": "I do not want a perfect life, just a lifetime with you."
+    },
+    {
+      "id": "m-08",
+      "image": "/memories/08.webp",
+      "title": "My Safe Place",
+      "date": "",
+      "location": "",
+      "note": "With you, I never have to pretend to be someone else."
+    },
+    {
+      "id": "m-09",
+      "image": "/memories/09.webp",
+      "title": "My Happiness",
+      "date": "",
+      "location": "",
+      "note": "You are the easiest reason behind my happiest smiles."
+    },
+    {
+      "id": "m-10",
+      "image": "/memories/10.webp",
+      "title": "My Soulmate",
+      "date": "",
+      "location": "",
+      "note": "Meeting you felt less like luck and more like destiny."
+    },
+    {
+      "id": "m-11",
+      "image": "/memories/11.webp",
+      "title": "My Everything",
+      "date": "",
+      "location": "",
+      "note": "Out of all the people in the world, my heart still chooses you."
+    },
+    {
+      "id": "m-12",
+      "image": "/memories/12.webp",
+      "title": "My Forever",
+      "date": "",
+      "location": "",
+      "note": "If I could live this year again, I would still find you sooner."
+    },
+    {
+      "id": "m-13",
+      "image": "/memories/13.webp",
+      "title": "My Comfort",
+      "date": "",
+      "location": "",
+      "note": "Your presence makes even the hardest days feel lighter."
+    },
+    {
+      "id": "m-14",
+      "image": "/memories/14.webp",
+      "title": "My Lifeline",
+      "date": "",
+      "location": "",
+      "note": "You stayed through my quietest storms and made me stronger."
+    },
+    {
+      "id": "m-15",
+      "image": "/memories/15.webp",
+      "title": "My Calm",
+      "date": "",
+      "location": "",
+      "note": "Holding your hand slows the whole world down."
+    },
+    {
+      "id": "m-16",
+      "image": "/memories/16.webp",
+      "title": "My Better Half",
+      "date": "",
+      "location": "",
+      "note": "Loving you made me want to become a better version of myself."
+    },
+    {
+      "id": "m-17",
+      "image": "/memories/17.webp",
+      "title": "My Queen",
+      "date": "",
+      "location": "",
+      "note": "You deserve all the softness and love this world can offer."
+    },
+    {
+      "id": "m-18",
+      "image": "/memories/18.webp",
+      "title": "My Sweetest Habit",
+      "date": "",
+      "location": "",
+      "note": "Checking on you is the favourite part of my every day."
+    },
+    {
+      "id": "m-19",
+      "image": "/memories/19.webp",
+      "title": "My Constant",
+      "date": "",
+      "location": "",
+      "note": "Seasons changed, days rushed by, and you stayed my constant."
+    },
+    {
+      "id": "m-20",
+      "image": "/memories/20.webp",
+      "title": "My Magic",
+      "date": "",
+      "location": "",
+      "note": "There is a quiet magic in the way you laugh."
+    },
+    {
+      "id": "m-21",
+      "image": "/memories/21.webp",
+      "title": "My Dream",
+      "date": "",
+      "location": "",
+      "note": "Even my best dreams never imagined someone like you."
+    },
+    {
+      "id": "m-22",
+      "image": "/memories/22.webp",
+      "title": "My Strength",
+      "date": "",
+      "location": "",
+      "note": "Just knowing you are beside me makes everything possible."
+    },
+    {
+      "id": "m-23",
+      "image": "/memories/23.webp",
+      "title": "My Best Friend",
+      "date": "",
+      "location": "",
+      "note": "Before everything else, you are the person I tell everything to."
+    },
+    {
+      "id": "m-24",
+      "image": "/memories/24.webp",
+      "title": "My Smile",
+      "date": "",
+      "location": "",
+      "note": "Whenever I think of you, I smile without even noticing."
+    },
+    {
+      "id": "m-25",
+      "image": "/memories/25.webp",
+      "title": "My Star",
+      "date": "",
+      "location": "",
+      "note": "Even on my darkest nights, your love lights the way."
+    },
+    {
+      "id": "m-26",
+      "image": "/memories/26.webp",
+      "title": "My Blessing",
+      "date": "",
+      "location": "",
+      "note": "Thanking the universe for you will never be enough."
+    },
+    {
+      "id": "m-27",
+      "image": "/memories/27.webp",
+      "title": "My Warmth",
+      "date": "",
+      "location": "",
+      "note": "Your love feels like warm sunlight on a quiet morning."
+    },
+    {
+      "id": "m-28",
+      "image": "/memories/28.webp",
+      "title": "My Favourite",
+      "date": "",
+      "location": "",
+      "note": "Every song, place, and memory feels sweeter because of you."
+    },
+    {
+      "id": "m-29",
+      "image": "/memories/29.webp",
+      "title": "My Spark",
+      "date": "",
+      "location": "",
+      "note": "You brought colour back to parts of me I had forgotten."
+    },
+    {
+      "id": "m-30",
+      "image": "/memories/30.webp",
+      "title": "My Promise",
+      "date": "",
+      "location": "",
+      "note": "I promise to choose you on the easy days and the tough ones too."
+    },
+    {
+      "id": "m-31",
+      "image": "/memories/31.webp",
+      "title": "My Luck",
+      "date": "",
+      "location": "",
+      "note": "Out of a million chances, I am grateful we happened."
+    },
+    {
+      "id": "m-32",
+      "image": "/memories/32.webp",
+      "title": "My Next Chapter",
+      "date": "",
+      "location": "",
+      "note": "Leaving 2026 smiling, only because I walked through it with you."
+    },
+    {
+      "id": "m-33",
+      "image": "/memories/33.webp",
+      "title": "My 2027",
+      "date": "",
+      "location": "",
+      "note": "Every new year I ever see, I want it to begin with you."
+    }
+  ],
+  "letter": {
+    "greeting": "My Dearest Priyadharshini,",
+    "body": [
+      "As 2026 comes to an end, I keep thinking about how quietly you became the best part of my days. Out of everything that happened this year, the moments I hold closest are the simplest ones with you — your laugh when something catches you off guard, the calm I feel just talking to you after a long day, and the way you turn ordinary moments into memories I never want to forget. Thank you for staying beside me, for understanding me even when I don't say much, and for loving me in all the soft, quiet ways you do. Stepping into 2027, I don't really wish for anything grand — I just want more late talks, more silly laughs, more photos to add to our little world, and you right next to me through all of it. Happy New Year, my love. Here's to us, and to choosing each other every single day."
+    ],
+    "closing": "Always yours,",
+    "signature": "Yours Love"
+  }
+}
