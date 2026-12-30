@@ -16,7 +16,7 @@ export function AudioToggle({ isMuted, onToggle }: AudioToggleProps) {
         top: 'max(1rem, env(safe-area-inset-top))',
         right: 'max(1rem, env(safe-area-inset-right))',
       }}
-      className="fixed z-40 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-ivory backdrop-blur-md transition-all duration-300 hover:border-gold/50 hover:text-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
+      className="glass-pill fixed z-40 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-ivory/90 transition-transform duration-200 hover:border-gold/45 hover:text-gold active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
     >
       {isMuted ? (
         <VolumeX className="h-5 w-5" aria-hidden="true" />

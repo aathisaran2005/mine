@@ -64,6 +64,9 @@ function App() {
       <Suspense fallback={null}>
         <Experience
           stage={stage}
+          pendingGate={gate.pendingStage}
+          gateQuickMode={gate.isQuickMode}
+          onGateComplete={gate.completeGate}
           year={data.meta.year}
           memories={data.memories}
           isMuted={isMuted}
@@ -97,8 +100,6 @@ function App() {
           targetStage={gate.pendingStage}
           gates={data.gates}
           quickMode={gate.isQuickMode}
-          isMuted={isMuted}
-          onComplete={gate.completeGate}
           onCancel={gate.cancelGate}
         />
       )}

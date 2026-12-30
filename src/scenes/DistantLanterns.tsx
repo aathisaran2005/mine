@@ -38,7 +38,8 @@ export function DistantLanterns({ active, isMobile }: DistantLanternsProps) {
     const mat = new THREE.MeshBasicMaterial({
       color: '#F2B872',
       transparent: true,
-      opacity: 0.72,
+      opacity: 0.68,
+      fog: true,
       toneMapped: false,
     })
 

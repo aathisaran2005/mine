@@ -1,35 +1,36 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { X } from 'lucide-react'
 import type { GatesConfig } from '../types'
-import { LanternLaunchGate } from './LanternLaunchGate'
-import { StarConstellationGate } from './StarConstellationGate'
 
 interface StageGateProps {
   targetStage: 'gallery' | 'finale' | null
   gates: GatesConfig
   quickMode: boolean
-  isMuted: boolean
-  onComplete: () => void
   onCancel: () => void
 }
 
-function StageGatePanel({
-  targetStage, gates, quickMode, isMuted, onComplete, onCancel,
-}: Omit<StageGateProps, 'targetStage'> & { targetStage: 'gallery' | 'finale' }) {
-  const [visible, setVisible] = useState(false)
-  const [fadingOut, setFadingOut] = useState(false)
-
+export function StageGate({ targetStage, gates, quickMode, onCancel }: StageGateProps) {
   useEffect(() => {
-    const id = window.requestAnimationFrame(() => setVisible(true))
-    return () => window.cancelAnimationFrame(id)
-  }, [])
+    if (!targetStage) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onCancel()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [onCancel, targetStage])
+
+  if (!targetStage) return null
+
+  const hint = targetStage === 'gallery'
+    ? (quickMode ? gates.starsQuickHint : gates.starsHint)
+    : (quickMode ? gates.lanternQuickHint : gates.lanternHint)
 
   return (
     <div
       role="dialog"
-      aria-modal="true"
-      aria-label={targetStage === 'gallery' ? gates.starsHint : gates.lanternHint}
-      className={`safe-area-pad pointer-events-auto fixed inset-0 z-30 bg-[#070913]/82 backdrop-blur-md transition-opacity duration-500 ${visible && !fadingOut ? 'opacity-100' : 'opacity-0'}`}
+      aria-modal="false"
+      aria-label={hint}
+      className="safe-area-pad pointer-events-none fixed inset-0 z-30 flex flex-col items-center justify-between"
     >
       <button
         type="button"
@@ -39,35 +40,19 @@ function StageGatePanel({
           top: 'max(1rem, env(safe-area-inset-top))',
           left: 'max(1rem, env(safe-area-inset-left))',
         }}
-        className="fixed z-10 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-ivory backdrop-blur-md transition-colors duration-300 hover:border-gold/50 hover:text-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
+        className="glass-pill pointer-events-auto fixed z-10 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-ivory/90 transition-transform duration-200 hover:border-gold/45 hover:text-gold active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
       >
         <X className="h-5 w-5" aria-hidden="true" />
       </button>
 
-      {targetStage === 'gallery' ? (
-        <StarConstellationGate
-          hint={gates.starsHint}
-          quickHint={gates.starsQuickHint}
-          quickMode={quickMode}
-          isMuted={isMuted}
-          onFadeOut={() => setFadingOut(true)}
-          onComplete={onComplete}
-        />
-      ) : (
-        <LanternLaunchGate
-          hint={gates.lanternHint}
-          quickHint={gates.lanternQuickHint}
-          quickMode={quickMode}
-          isMuted={isMuted}
-          onFadeOut={() => setFadingOut(true)}
-          onComplete={onComplete}
-        />
-      )}
+      <div className="h-11" aria-hidden="true" />
+
+      <div className="lux-enter mb-6 flex max-w-xs flex-col items-center text-center sm:mb-10">
+        <div className="hairline-gold mb-2.5 w-20" aria-hidden="true" />
+        <p className="glass-pill rounded-full px-5 py-2.5 font-serif text-sm font-normal tracking-wide text-ivory/95 sm:text-base">
+          {hint}
+        </p>
+      </div>
     </div>
   )
-}
-
-export function StageGate(props: StageGateProps) {
-  if (!props.targetStage) return null
-  return <StageGatePanel key={props.targetStage} {...props} targetStage={props.targetStage} />
 }

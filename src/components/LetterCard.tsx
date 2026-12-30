@@ -19,20 +19,20 @@ export function LetterCard({
 
   if (minimized) {
     return (
-      <div className="pointer-events-none flex flex-col items-center gap-2 transition-opacity duration-700">
+      <div className="lux-enter pointer-events-none flex flex-col items-center gap-2.5">
         {partnerName && (
-          <p className="mb-1 text-center font-serif text-lg font-normal tracking-wide text-gold/95 sm:text-xl">
+          <p className="mb-0.5 text-center font-serif text-lg font-normal tracking-wide text-gold drop-shadow-[0_2px_14px_rgba(230,194,122,0.3)] sm:text-xl">
             Happy {year}, {partnerName}
           </p>
         )}
-        <p className="text-[11px] tracking-[0.18em] text-ivory/75 uppercase">
+        <p className="text-[11px] tracking-[0.16em] text-ivory/78 uppercase drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)]">
           Tap the sky for fireworks · Double-tap for magic
         </p>
-        <div className="pointer-events-auto flex items-center gap-2">
+        <div className="glass-pill pointer-events-auto flex items-center gap-2 rounded-full p-1.5">
           <button
             type="button"
             onClick={() => setMinimized(false)}
-            className="flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-gold/45 bg-white/[0.08] px-5 text-xs font-normal tracking-wide text-gold backdrop-blur-md transition-colors duration-300 hover:bg-white/[0.14] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
+            className="btn-champagne flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full px-5 text-xs font-normal tracking-wide focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
           >
             <BookOpen className="h-4 w-4" aria-hidden="true" />
             <span>Read Letter</span>
@@ -40,7 +40,7 @@ export function LetterCard({
           <button
             type="button"
             onClick={onReplay}
-            className="flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 text-xs font-normal tracking-wide text-ivory/85 backdrop-blur-md transition-colors duration-300 hover:border-gold/40 hover:text-ivory focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
+            className="btn-ghost-glass flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full px-4 text-xs font-normal tracking-wide focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
             <span>Replay</span>
@@ -51,9 +51,10 @@ export function LetterCard({
   }
 
   return (
-    <div className="pointer-events-auto mx-auto mb-3 w-full max-w-md rounded-2xl border border-gold/30 bg-white/[0.06] p-6 shadow-2xl backdrop-blur-md transition-all duration-700 sm:p-7">
+    <div className="glass-smoked lux-enter pointer-events-auto mx-auto mb-3 w-full max-w-md rounded-3xl p-6 sm:p-7">
+      <div className="hairline-gold mb-4" aria-hidden="true" />
       <div className="mb-4 text-center">
-        <p className="text-[11px] font-normal tracking-[0.16em] text-gold uppercase">
+        <p className="text-[11px] font-normal tracking-[0.2em] text-gold uppercase">
           Happy New Year {year}
         </p>
         <h2 className="mt-1.5 font-serif text-2xl font-normal tracking-tight text-ivory sm:text-3xl">
@@ -74,11 +75,12 @@ export function LetterCard({
         </div>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 border-t border-white/10 pt-4">
+      <div className="hairline-gold mt-5 mb-4" aria-hidden="true" />
+      <div className="flex flex-wrap items-center justify-center gap-2.5">
         <button
           type="button"
           onClick={() => setMinimized(true)}
-          className="flex min-h-[44px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-full border border-gold/50 bg-gold/90 px-4 text-xs font-normal tracking-wide text-midnight transition-colors duration-300 hover:bg-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
+          className="btn-champagne flex min-h-[46px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-full px-4 text-xs font-normal tracking-wide focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
         >
           <Sparkles className="h-4 w-4" aria-hidden="true" />
           <span>Watch Fireworks</span>
@@ -86,7 +88,7 @@ export function LetterCard({
         <button
           type="button"
           onClick={onReplay}
-          className="flex min-h-[44px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 text-xs font-normal tracking-wide text-ivory/90 transition-colors duration-300 hover:border-gold/45 hover:text-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
+          className="btn-ghost-glass flex min-h-[46px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-full px-4 text-xs font-normal tracking-wide focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
         >
           <RotateCcw className="h-4 w-4" aria-hidden="true" />
           <span>Replay Memories</span>

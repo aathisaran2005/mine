@@ -56,13 +56,14 @@ export function PasscodeGate({ meta, onUnlock, onPrimeAudio, onCancelAudio, onSt
   }
 
   return (
-    <section className="safe-area-pad flex min-h-full w-full items-center justify-center bg-midnight transition-opacity duration-700">
-      <div className="w-full max-w-sm rounded-2xl border border-gold/25 bg-white/[0.06] p-7 shadow-2xl backdrop-blur-md transition-opacity duration-700 sm:p-8">
+    <section className="safe-area-pad flex min-h-full w-full items-center justify-center bg-[radial-gradient(circle_at_50%_38%,rgba(28,32,56,0.55),#070913_68%)] transition-opacity duration-700">
+      <div className="glass-smoked lux-enter w-full max-w-sm rounded-3xl p-7 sm:p-8">
+        <div className="hairline-gold mb-6" aria-hidden="true" />
         <div className="mb-6 flex flex-col items-center text-center">
-          <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-full border border-gold/30 bg-gold/10 text-gold">
+          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-gold/35 bg-gradient-to-b from-gold/18 to-gold/5 text-gold shadow-[inset_0_1px_0_rgba(255,248,225,0.28),0_8px_22px_rgba(0,0,0,0.4)]">
             <Lock className="h-5 w-5" aria-hidden="true" />
           </div>
-          <p className="mb-2 text-xs font-normal tracking-[0.16em] text-gold uppercase">
+          <p className="mb-2 text-xs font-normal tracking-[0.2em] text-gold uppercase">
             {meta.year}
           </p>
           <h1 className="font-serif text-3xl font-normal tracking-tight text-ivory">
@@ -86,13 +87,13 @@ export function PasscodeGate({ meta, onUnlock, onPrimeAudio, onCancelAudio, onSt
             placeholder="Enter passcode"
             autoComplete="off"
             autoFocus
-            className="min-h-[44px] w-full rounded-xl border border-white/15 bg-midnight/60 px-4 py-3 text-center text-base tracking-wider text-ivory placeholder:tracking-normal placeholder:text-ivory/45 focus:border-gold/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/40"
+            className="min-h-[48px] w-full rounded-xl border border-white/14 bg-[#050710]/80 px-4 py-3 text-center text-base tracking-[0.22em] text-ivory shadow-[inset_0_2px_10px_rgba(0,0,0,0.55)] placeholder:tracking-normal placeholder:text-ivory/40 focus:border-gold/65 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/35"
           />
 
           <button
             type="submit"
             disabled={checking}
-            className="min-h-[44px] w-full cursor-pointer rounded-xl border border-gold/50 bg-gold/90 px-5 py-3 text-sm font-normal tracking-wide text-midnight transition-colors duration-300 hover:bg-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 disabled:cursor-not-allowed disabled:opacity-60"
+            className="btn-champagne min-h-[48px] w-full cursor-pointer rounded-xl px-5 py-3 text-sm font-normal tracking-wide focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {checking ? 'Checking…' : 'Unlock'}
           </button>

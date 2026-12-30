@@ -114,6 +114,9 @@ export function PhotoFrame({
       >
         <mesh geometry={geom.borderGeometry} material={resources.borderMaterial} />
         <mesh geometry={geom.frameGeometry} material={resources.frameMaterial} />
+        {isSelected && (
+          <sprite material={resources.haloMaterial} position={[0, 0, -0.08]} scale={[layout.frameW * 1.95, layout.frameH * 1.85, 1]} />
+        )}
         {photo ? (
           <mesh key={photo.tex.uuid} geometry={resources.photoGeometry} position={[0, layout.photoOffsetY, PHOTO_Z]} scale={[photoW, photoH, 1]}>
             <meshBasicMaterial map={photo.tex} toneMapped={false} side={THREE.FrontSide} />
